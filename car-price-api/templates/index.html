@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Car Price Predictor</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #312e81
+    );
+    padding:30px;
+}
+
+.dashboard{
+    width:100%;
+    max-width:700px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:25px;
+    padding:35px;
+    box-shadow:
+    0 20px 40px rgba(0,0,0,0.4);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header i{
+    font-size:55px;
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.header h1{
+    color:white;
+    font-size:36px;
+    font-weight:700;
+}
+
+.header p{
+    color:#cbd5e1;
+    margin-top:8px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group label{
+    color:white;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.form-group i{
+    margin-right:8px;
+}
+
+input,
+select{
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.12);
+    color:white;
+    font-size:15px;
+    outline:none;
+}
+
+input::placeholder{
+    color:#d1d5db;
+}
+
+select option{
+    color:black;
+}
+
+.full-width{
+    grid-column:1/-1;
+}
+
+.predict-btn{
+    width:100%;
+    border:none;
+    border-radius:14px;
+    padding:16px;
+    margin-top:25px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    color:white;
+    background:
+    linear-gradient(
+    135deg,
+    #06b6d4,
+    #3b82f6
+    );
+    transition:0.3s;
+}
+
+.predict-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:
+    0 10px 20px rgba(59,130,246,0.4);
+}
+
+.result-card{
+    margin-top:25px;
+    padding:25px;
+    border-radius:18px;
+    background:
+    linear-gradient(
+    135deg,
+    rgba(34,197,94,0.2),
+    rgba(16,185,129,0.2)
+    );
+    border:1px solid rgba(34,197,94,0.3);
+
+    display:none;
+    text-align:center;
+}
+
+.result-card h2{
+    color:white;
+    margin-bottom:10px;
+}
+
+.result-price{
+    font-size:42px;
+    color:#22c55e;
+    font-weight:700;
+}
+
+@media(max-width:700px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .header h1{
+        font-size:28px;
+    }
+
+    .result-price{
+        font-size:30px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<div class="card">
+
+<div class="header">
+    <i class="fas fa-car-side"></i>
+    <h1>Car Price Predictor</h1>
+    <p>AI Powered Vehicle Resale Value Estimator</p>
+</div>
+
+<form id="predictionForm">
+
+<div class="grid">
+
+<div class="form-group">
+<label><i class="fas fa-indian-rupee-sign"></i>Present Price (₹)</label>
+<input
+type="number"
+id="present_price"
+placeholder="500000"
+required>
+</div>
+
+<div class="form-group">
+<label><i class="fas fa-road"></i>KMs Driven</label>
+<input
+type="number"
+id="kms_driven"
+placeholder="25000"
+required>
+</div>
+
+<div class="form-group">
+<label><i class="fas fa-users"></i>Past Owners</label>
+<input
+type="number"
+id="past_owners"
+placeholder="0"
+required>
+</div>
+
+<div class="form-group">
+<label><i class="fas fa-calendar"></i>Age (Years)</label>
+<input
+type="number"
+id="age"
+placeholder="5"
+required>
+</div>
+
+<div class="form-group">
+<label><i class="fas fa-gas-pump"></i>Fuel Type</label>
+<select id="fuel_type">
+<option value="Petrol">Petrol</option>
+<option value="Diesel">Diesel</option>
+</select>
+</div>
+
+<div class="form-group">
+<label><i class="fas fa-store"></i>Seller Type</label>
+<select id="seller_type">
+<option value="Individual">Individual</option>
+<option value="Dealer">Dealer</option>
+</select>
+</div>
+
+<div class="form-group full-width">
+<label><i class="fas fa-gear"></i>Transmission</label>
+<select id="transmission">
+<option value="Manual">Manual</option>
+<option value="Automatic">Automatic</option>
+</select>
+</div>
+
+</div>
+
+<button class="predict-btn" type="submit">
+    <i class="fas fa-chart-line"></i>
+    Predict Price
+</button>
+
+</form>
+
+<div id="result" class="result-card">
+    <h2>Estimated Resale Value</h2>
+    <div id="price" class="result-price"></div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("predictionForm")
+.addEventListener("submit", async (e)=>{
+
+    e.preventDefault();
+
+    const payload = {
+        present_price:Number(document.getElementById("present_price").value),
+        kms_driven:Number(document.getElementById("kms_driven").value),
+        past_owners:Number(document.getElementById("past_owners").value),
+        age:Number(document.getElementById("age").value),
+        fuel_type:document.getElementById("fuel_type").value,
+        seller_type:document.getElementById("seller_type").value,
+        transmission:document.getElementById("transmission").value
+    };
+
+    const response = await fetch("/predict",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify(payload)
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").style.display="block";
+
+    document.getElementById("price").innerHTML =
+        `₹ ${data.predicted_price_lacs} Lakhs`;
+});
+
+</script>
+
+</body>
+</html>
